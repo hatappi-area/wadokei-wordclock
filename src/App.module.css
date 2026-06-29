@@ -1,0 +1,405 @@
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.2rem, 4vh, 2.4rem);
+  padding: clamp(1.5rem, 5vh, 3rem) 1rem;
+  text-align: center;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  letter-spacing: 0.4em;
+  margin: 0;
+  padding-left: 0.4em; /* letter-spacing の右寄りを補正 */
+  color: #e8ddca;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: clamp(0.75rem, 3vw, 0.95rem);
+  letter-spacing: 0.25em;
+  color: #8a7a63;
+}
+
+.controls {
+  margin-top: -0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hint {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: clamp(0.72rem, 3vw, 0.85rem);
+  letter-spacing: 0.18em;
+  color: #6f6049;
+}
+
+.hintEn {
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  color: #574a38;
+}
+
+.renew {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid #3a2e1f;
+  color: #b99a63;
+  font-family: inherit;
+  font-size: clamp(0.75rem, 3vw, 0.88rem);
+  letter-spacing: 0.12em;
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.renew:hover:not(:disabled) {
+  border-color: #7a5f2e;
+  color: #e3a33a;
+  background: rgba(227, 163, 58, 0.06);
+}
+
+.renew:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.renewEn {
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  color: #6f6049;
+}
+
+.readout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 4.5rem;
+  justify-content: center;
+}
+
+.special {
+  margin: 0;
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+  letter-spacing: 0.3em;
+  color: #e3a33a;
+  text-shadow: 0 0 0.8rem rgba(227, 163, 58, 0.5);
+}
+
+.label {
+  margin: 0;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 8vw, 2.6rem);
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  color: #f1e7d4;
+}
+
+.modern {
+  margin: 0;
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1rem, 4.4vw, 1.3rem);
+  letter-spacing: 0.16em;
+  color: #b89a6b;
+}
+
+.modernSub {
+  margin: -0.1rem 0 0;
+  font-size: clamp(0.72rem, 3vw, 0.85rem);
+  letter-spacing: 0.12em;
+  color: #6f6049;
+}
+
+.sunInfo {
+  margin: 0.2rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(0.78rem, 3.2vw, 0.95rem);
+  letter-spacing: 0.12em;
+  color: #8a7a5a;
+}
+
+.sunInfoSub {
+  font-size: 0.7em;
+  letter-spacing: 0.06em;
+  color: #574a38;
+}
+
+.modes {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #2a211a;
+}
+
+.modeBtn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: clamp(0.8rem, 3.5vw, 0.95rem);
+  letter-spacing: 0.15em;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  background: transparent;
+  color: #8a7a63;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.modeBtn:hover {
+  color: #c9b896;
+}
+
+.modeBtn.active {
+  background: linear-gradient(180deg, #c9882f, #a96f24);
+  color: #1a140d;
+  font-weight: 600;
+}
+
+.bellBtn {
+  margin-top: 0.5rem;
+  align-self: center;
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid #3a2e1f;
+  background: transparent;
+  color: #b99a63;
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(0.8rem, 3.2vw, 0.95rem);
+  letter-spacing: 0.12em;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.bellBtn:hover {
+  border-color: #7a5f2e;
+  color: #e3a33a;
+  background: rgba(227, 163, 58, 0.06);
+}
+
+/* ── しつらえ（設定） ── */
+.gear {
+  appearance: none;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #6f6049;
+  font-family: inherit;
+  font-size: clamp(0.78rem, 3vw, 0.9rem);
+  letter-spacing: 0.18em;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  transition: color 0.3s ease;
+}
+
+.gear:hover {
+  color: #c9b896;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: min(92vw, 28rem);
+  padding: 1rem 1.1rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #2a211a;
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.settingLabel {
+  font-size: clamp(0.78rem, 3vw, 0.9rem);
+  letter-spacing: 0.2em;
+  color: #8a7a63;
+}
+
+.toggleGroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.toggle {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid #3a2e1f;
+  color: #8a7a63;
+  font-family: inherit;
+  font-size: clamp(0.74rem, 2.9vw, 0.85rem);
+  letter-spacing: 0.1em;
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.toggle:hover {
+  border-color: #5a4730;
+  color: #c9b896;
+}
+
+.toggleState {
+  font-size: 0.85em;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #6f6049;
+}
+
+.toggleOn {
+  border-color: #7a5f2e;
+  color: #e6cf9a;
+}
+
+.toggleOn .toggleState {
+  background: linear-gradient(180deg, #c9882f, #a96f24);
+  color: #1a140d;
+  font-weight: 600;
+}
+
+/* ── 言葉の解説カード ── */
+.card {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1rem, 4vh, 2rem);
+  transform: translateX(-50%);
+  width: min(92vw, 26rem);
+  box-sizing: border-box;
+  padding: 1.2rem 1.4rem 1.3rem;
+  text-align: left;
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, rgba(34, 26, 20, 0.98), rgba(20, 15, 11, 0.98));
+  border: 1px solid #4a3a23;
+  box-shadow:
+    0 0 0 1px rgba(227, 163, 58, 0.15),
+    0 1.2rem 3rem rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  animation: cardIn 0.35s ease;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.cardClose {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  background: transparent;
+  color: #8a7a63;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cardClose:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e3a33a;
+}
+
+.cardKind {
+  margin: 0 0 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: #b98a3a;
+}
+
+.cardKindEn {
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: #6f6049;
+}
+
+.cardWord {
+  margin: 0 0 0.7rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  color: #f4ead6;
+}
+
+.cardReading {
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #9b8a70;
+}
+
+.cardMeaning {
+  margin: 0 0 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #e0d4bd;
+}
+
+.cardEn {
+  margin: 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(227, 163, 58, 0.15);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  font-style: italic;
+  color: #93826a;
+}

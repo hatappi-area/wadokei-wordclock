@@ -1,0 +1,120 @@
+/* 黒漆の漆パネル：格子＋下部の刻印を収める */
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 30rem);
+  padding: clamp(0.8rem, 4vw, 1.6rem);
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(120% 120% at 50% 30%, #221a14 0%, #15110e 60%, #0c0907 100%);
+  box-shadow:
+    inset 0 0 3rem rgba(0, 0, 0, 0.8),
+    0 1.5rem 4rem rgba(0, 0, 0, 0.6);
+  border: 1px solid #2a211a;
+  /* 盤面を改めるときの「沈んで浮かぶ」所作 */
+  transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+}
+
+.dimmed {
+  opacity: 0.06;
+  transform: translateY(0.5rem);
+  filter: blur(1px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(0.15rem, 1.6vw, 0.6rem);
+  width: 100%;
+  aspect-ratio: 7 / 9;
+}
+
+/* 盤面下部に刻む現代時刻（大字） */
+.inscription {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.4rem, 2vw, 0.7rem);
+  margin-top: clamp(0.6rem, 3vw, 1rem);
+}
+
+.inscriptionRule {
+  width: clamp(2rem, 12vw, 3rem);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(227, 163, 58, 0.5),
+    transparent
+  );
+}
+
+.inscriptionText {
+  font-family: 'Noto Serif JP', 'Yu Mincho', serif;
+  font-size: clamp(0.95rem, 4.4vw, 1.25rem);
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  /* 漆に金で刻んだような、沈んだ光り */
+  color: #b08c47;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.55),
+    0 0 0.5rem rgba(227, 163, 58, 0.18);
+}
+
+.cell {
+  /* button のリセット */
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 5.2vw, 2rem);
+  line-height: 1;
+  user-select: none;
+  /* 消灯時は暗く沈める */
+  color: #4a3f33;
+  text-shadow: none;
+  border-radius: 0.3rem;
+  transition: color 0.5s ease, text-shadow 0.5s ease, transform 0.5s ease,
+    background 0.3s ease;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+/* マウスを乗せた言葉は、ほのかに浮かび上がる（操作のヒント） */
+.clickable:hover {
+  color: #8a7350;
+}
+
+.clickable:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(227, 163, 58, 0.5);
+}
+
+.lit {
+  /* 点灯は金にグロー（時計） */
+  color: #e3a33a;
+  text-shadow:
+    0 0 0.4rem rgba(227, 163, 58, 0.9),
+    0 0 1.1rem rgba(227, 163, 58, 0.55),
+    0 0 2rem rgba(227, 163, 58, 0.3);
+  transform: translateZ(0) scale(1.04);
+}
+
+.selected {
+  /* 選択中の言葉はより白く明るくスポットライト（学び） */
+  color: #fff0c8;
+  text-shadow:
+    0 0 0.5rem rgba(255, 224, 150, 1),
+    0 0 1.4rem rgba(255, 210, 120, 0.7),
+    0 0 2.6rem rgba(255, 200, 100, 0.4);
+  transform: translateZ(0) scale(1.12);
+}

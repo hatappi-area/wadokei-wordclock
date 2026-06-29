@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --ink: #15110e;
+  --gold: #e3a33a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* 行灯のように暗闇に文字が浮かぶ和モダンの背景 */
+  background:
+    radial-gradient(140% 100% at 50% 0%, #1c1610 0%, #120e0b 55%, #0a0706 100%)
+      fixed;
+  color: #e8ddca;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+}
