@@ -57,6 +57,29 @@ export const UNIT_TERMS: Term[] = [
   { id: 'u-han', kind: 'unit', word: '半', reading: 'はん', meaning: '一刻の半分。約1時間。', en: '"Han" — half a koku, about one modern hour.' },
 ]
 
+// ── 数字盤の大字（下部。現在の「時」を示す。タップで意味） ──
+const hourDigit = (
+  id: string,
+  w: string,
+  reading: string,
+  meaning: string,
+  en: string,
+): Term => ({ id: `hr-${id}`, kind: 'unit', word: w, reading, meaning, en, token: `hr:${w}` })
+
+export const HOUR_TERMS: Term[] = [
+  hourDigit('ichi', '壱', 'いち', '大字の「一」。数字盤では一時を示す。', 'Formal "1". Shows 1 o’clock on the number board.'),
+  hourDigit('ni', '弐', 'に', '大字の「二」。二時。', 'Formal "2". Two o’clock.'),
+  hourDigit('san', '参', 'さん', '大字の「三」。三時。', 'Formal "3". Three o’clock.'),
+  hourDigit('shi', '肆', 'し', '大字の「四」。四時。', 'Formal "4". Four o’clock.'),
+  hourDigit('go', '伍', 'ご', '大字の「五」。五時。', 'Formal "5". Five o’clock.'),
+  hourDigit('roku', '陸', 'ろく', '大字の「六」。六時。', 'Formal "6". Six o’clock.'),
+  hourDigit('shichi', '漆', 'しち', '大字の「七」。七時。', 'Formal "7". Seven o’clock.'),
+  hourDigit('hachi', '捌', 'はち', '大字の「八」。八時。', 'Formal "8". Eight o’clock.'),
+  hourDigit('ku', '玖', 'く', '大字の「九」。九時。', 'Formal "9". Nine o’clock.'),
+  hourDigit('ju', '拾', 'じゅう', '大字の「十」。十時。十一時＝拾壱、十二時＝拾弐。', 'Formal "10". Ten o’clock; eleven = 拾壱, twelve = 拾弐.'),
+  { id: 'hr-ji', kind: 'unit', word: '時', reading: 'じ', token: 'ji', meaning: '時刻の単位「〜時」。数字盤で現在の時を示す。', en: 'The unit "hour". Marks the current hour on the number board.' },
+]
+
 // ── 熟語（盤面に散らす・2〜4文字） ──
 const word = (
   id: string,
@@ -195,4 +218,9 @@ export const WORD_TERMS: Term[] = [
 ]
 
 /** すべての term（重複 id チェックなどに使用） */
-export const ALL_TERMS: Term[] = [...ZODIAC_TERMS, ...UNIT_TERMS, ...WORD_TERMS]
+export const ALL_TERMS: Term[] = [
+  ...ZODIAC_TERMS,
+  ...UNIT_TERMS,
+  ...HOUR_TERMS,
+  ...WORD_TERMS,
+]

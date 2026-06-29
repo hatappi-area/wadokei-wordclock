@@ -12,7 +12,7 @@
  *   ji「時」      数字盤の単位
  */
 
-import { ZODIAC_TERMS, UNIT_TERMS, type Term } from './terms'
+import { ZODIAC_TERMS, UNIT_TERMS, HOUR_TERMS, type Term } from './terms'
 
 export interface TemplateCell {
   /** true なら飾りマス（layout で埋める） */
@@ -40,10 +40,16 @@ const unit = (word: string): TemplateCell => {
 /** 「の」は文法上の助詞。点灯はするが解説対象にはしない。 */
 const NO: TemplateCell = { slot: false, char: 'の', token: 'no' }
 
-/** 数字盤の大字（現在の「時」を点灯。解説は持たない＝純粋な指示） */
-const hr = (char: string): TemplateCell => ({ slot: false, char, token: `hr:${char}` })
+/** 数字盤の大字（現在の「時」を点灯。タップで意味も出る） */
+const hr = (char: string): TemplateCell => {
+  const t = HOUR_TERMS.find((h) => h.word === char)!
+  return { slot: false, char, token: `hr:${char}`, term: t }
+}
 /** 数字盤の単位「時」 */
-const JI: TemplateCell = { slot: false, char: '時', token: 'ji' }
+const JI: TemplateCell = (() => {
+  const t = HOUR_TERMS.find((h) => h.word === '時')!
+  return { slot: false, char: '時', token: 'ji', term: t }
+})()
 
 export const TEMPLATE: TemplateCell[][] = [
   [SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ALL_TERMS, WORD_TERMS, ZODIAC_TERMS, UNIT_TERMS } from './terms'
+import { ALL_TERMS, WORD_TERMS, ZODIAC_TERMS, UNIT_TERMS, HOUR_TERMS } from './terms'
 
 const len = (s: string) => [...s].length
 
@@ -33,6 +33,16 @@ describe('terms — 辞典の健全性', () => {
     expect(lengths.has(2)).toBe(true)
     expect(lengths.has(3)).toBe(true)
     expect(lengths.has(4)).toBe(true)
+  })
+
+  it('数字盤の大字は壱〜拾＋時の11、すべて hr: / ji トークンと意味を持つ', () => {
+    expect(HOUR_TERMS).toHaveLength(11)
+    const words = HOUR_TERMS.map((t) => t.word).join('')
+    expect(words).toBe('壱弐参肆伍陸漆捌玖拾時')
+    for (const t of HOUR_TERMS) {
+      expect(t.token, t.id).toBeTruthy()
+      expect(t.meaning.length, t.id).toBeGreaterThan(0)
+    }
   })
 
   it('十二支・単位の固定マスには点灯トークンがある（半を除く）', () => {
