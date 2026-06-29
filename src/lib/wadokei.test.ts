@@ -29,38 +29,38 @@ describe('getWadokei — 十二支の刻の境界', () => {
 })
 
 describe('getWadokei — 刻の4分割（一つ〜四つ）', () => {
-  it('丑の刻の4分割が仕様どおり（大字 壱弐参肆）', () => {
-    expect(getWadokei(at(1, 0)).segmentName).toBe('壱つ')   // 01:00〜01:29
-    expect(getWadokei(at(1, 29)).segmentName).toBe('壱つ')
-    expect(getWadokei(at(1, 30)).segmentName).toBe('弐つ')   // 01:30〜01:59
-    expect(getWadokei(at(1, 59)).segmentName).toBe('弐つ')
-    expect(getWadokei(at(2, 0)).segmentName).toBe('参つ')    // 02:00〜02:29
-    expect(getWadokei(at(2, 29)).segmentName).toBe('参つ')
-    expect(getWadokei(at(2, 30)).segmentName).toBe('肆つ')   // 02:30〜02:59
-    expect(getWadokei(at(2, 59)).segmentName).toBe('肆つ')
+  it('丑の刻の4分割が仕様どおり（一二三四）', () => {
+    expect(getWadokei(at(1, 0)).segmentName).toBe('一つ')   // 01:00〜01:29
+    expect(getWadokei(at(1, 29)).segmentName).toBe('一つ')
+    expect(getWadokei(at(1, 30)).segmentName).toBe('二つ')   // 01:30〜01:59
+    expect(getWadokei(at(1, 59)).segmentName).toBe('二つ')
+    expect(getWadokei(at(2, 0)).segmentName).toBe('三つ')    // 02:00〜02:29
+    expect(getWadokei(at(2, 29)).segmentName).toBe('三つ')
+    expect(getWadokei(at(2, 30)).segmentName).toBe('四つ')   // 02:30〜02:59
+    expect(getWadokei(at(2, 59)).segmentName).toBe('四つ')
   })
 
   it('「丑三つ時」（午前2〜2時半）が正しく出る', () => {
     const w = getWadokei(at(2, 15))
     expect(w.zodiac).toBe('丑')
-    expect(w.segmentName).toBe('参つ')
-    expect(w.label).toBe('丑の刻 参つ')
+    expect(w.segmentName).toBe('三つ')
+    expect(w.label).toBe('丑の刻 三つ')
   })
 })
 
 describe('getWadokei — ラベルとトークン', () => {
-  it('申の刻 弐つ（15:30〜15:59）', () => {
+  it('申の刻 二つ（15:30〜15:59）', () => {
     const w = getWadokei(at(15, 45))
-    expect(w.label).toBe('申の刻 弐つ')
+    expect(w.label).toBe('申の刻 二つ')
     expect(w.tokens).toEqual(
-      expect.arrayContaining(['z:申', 'koku', 'no', 'seg:弐', 'tsu']),
+      expect.arrayContaining(['z:申', 'koku', 'no', 'seg:二', 'tsu']),
     )
   })
 
   it('日付をまたいでも子の刻として扱う', () => {
     expect(getWadokei(at(0, 30)).zodiac).toBe('子')
-    // 子の刻は23:00開始。23:00=壱つ/23:30=弐つ/00:00=参つ/00:30=肆つ
-    expect(getWadokei(at(0, 30)).segmentName).toBe('肆つ')
+    // 子の刻は23:00開始。23:00=一つ/23:30=二つ/00:00=三つ/00:30=四つ
+    expect(getWadokei(at(0, 30)).segmentName).toBe('四つ')
   })
 })
 

@@ -25,10 +25,10 @@ export const ZODIAC_READING: Record<Zodiac, string> = {
 
 /**
  * 刻の4分割（一つ〜四つ）。
- * 大字（だいじ）で表記し、古文書めいた重厚感を出す。
- *   壱=一 / 弐=二 / 参=三 / 肆=四
+ * 「丑三つ時」のように、四分割は通常の漢数字で表す。
+ * （大字 壱〜拾 は下部の数字盤＝「時」に使い、字が重ならないようにする）
  */
-export const SEGMENT_KANJI = ['壱', '弐', '参', '肆'] as const
+export const SEGMENT_KANJI = ['一', '二', '三', '四'] as const
 export type SegmentKanji = (typeof SEGMENT_KANJI)[number]
 
 const MINUTES_PER_DAY = 24 * 60

@@ -53,9 +53,9 @@ describe('getFuteijiho — 昼夜等分のとき（≈春分）', () => {
   })
 
   it('四分割（刻のなかの進み）が出る', () => {
-    // 6:00開始の卯の刻。一刻=120分。6:45は45分=2つ目の四半（弐つ）
-    expect(getFuteijiho(at(6, 45), SR, SS).quarterName).toBe('弐つ')
-    expect(getFuteijiho(at(6, 0), SR, SS).quarterName).toBe('壱つ')
+    // 6:00開始の卯の刻。一刻=120分。6:45は45分=2つ目の四半（二つ）
+    expect(getFuteijiho(at(6, 45), SR, SS).quarterName).toBe('二つ')
+    expect(getFuteijiho(at(6, 0), SR, SS).quarterName).toBe('一つ')
   })
 
   it('点灯トークンに十二支・四分割・刻が含まれる', () => {

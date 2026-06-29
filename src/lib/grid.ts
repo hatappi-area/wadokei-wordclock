@@ -1,13 +1,14 @@
 /**
- * 文字盤のテンプレート（7 列 × 10 行）。
+ * 文字盤のテンプレート（9 列 × 8 行・横長）。
  *
- * - 固定マス（時刻）: 十二支・「の刻」・四分割の大字（壱弐参肆）・つ・正・半。
+ * - 固定マス（時刻）: 十二支・「の刻」・四分割の漢数字（一二三四）・つ・正・半。
  * - 数字盤（下部）: 大字 壱〜拾 ＋「時」。併記モードのとき現在の「時」を点灯する。
+ *   ※四分割は一二三四、数字盤は大字壱〜拾で、字が重複しないようにしている。
  * - 飾りマス（slot=true）: layout.ts が熟語を散らして埋める。
  *
  * 時刻トークン:
  *   z:子 … z:亥   十二支
- *   koku「刻」/ no「の」/ seg:壱…seg:肆 四分割 / tsu「つ」/ sei「正」
+ *   koku「刻」/ no「の」/ seg:一…seg:四 四分割 / tsu「つ」/ sei「正」
  *   hr:壱 … hr:拾  数字盤の時（現在の「時」を点灯）
  *   ji「時」      数字盤の単位
  */
@@ -52,16 +53,14 @@ const JI: TemplateCell = (() => {
 })()
 
 export const TEMPLATE: TemplateCell[][] = [
-  [SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],
-  [zod(0), zod(1), zod(2), zod(3), zod(4), zod(5), zod(6)],
-  [zod(7), zod(8), zod(9), zod(10), zod(11), NO, unit('刻')],
-  [unit('壱'), unit('弐'), unit('参'), unit('肆'), unit('つ'), unit('正'), unit('半')],
-  [SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],
-  [SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],
-  [SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],
-  [SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],
-  [hr('壱'), hr('弐'), hr('参'), hr('肆'), hr('伍'), hr('陸'), hr('漆')],
-  [hr('捌'), hr('玖'), hr('拾'), JI, SLOT, SLOT, SLOT],
+  [SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],
+  [zod(0), zod(1), zod(2), zod(3), zod(4), zod(5), zod(6), zod(7), zod(8)],
+  [zod(9), zod(10), zod(11), NO, unit('刻'), SLOT, SLOT, SLOT, SLOT],
+  [unit('一'), unit('二'), unit('三'), unit('四'), unit('つ'), unit('正'), unit('半'), SLOT, SLOT],
+  [SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],
+  [SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],
+  [hr('壱'), hr('弐'), hr('参'), hr('肆'), hr('伍'), hr('陸'), hr('漆'), hr('捌'), hr('玖')],
+  [hr('拾'), JI, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT],
 ]
 
 /** 飾りマス（slot）の総数 */

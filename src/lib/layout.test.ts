@@ -5,33 +5,34 @@ import { TEMPLATE, SLOT_COUNT } from './grid'
 const SEED = 20260625
 
 describe('buildLayout — 文字盤の組み立て', () => {
-  it('10行×7列で、すべてのマスに文字が入る', () => {
+  it('8行×9列で、すべてのマスに文字が入る', () => {
     const { grid } = buildLayout(SEED)
-    expect(grid).toHaveLength(10)
+    expect(grid).toHaveLength(8)
     for (const row of grid) {
-      expect(row).toHaveLength(7)
+      expect(row).toHaveLength(9)
       for (const cell of row) expect(cell.char.length).toBeGreaterThan(0)
     }
   })
 
-  it('固定マスはテンプレートどおり（十二支・刻・四分割）', () => {
+  it('固定マスはテンプレートどおり（十二支・刻・四分割は一二三四）', () => {
     const { grid } = buildLayout(SEED)
     expect(grid[1][0]).toMatchObject({ char: '子', token: 'z:子' })
-    expect(grid[1][6]).toMatchObject({ char: '午', token: 'z:午' })
-    expect(grid[2][5]).toMatchObject({ char: 'の', token: 'no' })
-    expect(grid[2][6]).toMatchObject({ char: '刻', token: 'koku' })
-    expect(grid[3][0]).toMatchObject({ char: '壱', token: 'seg:壱' })
-    expect(grid[3][3]).toMatchObject({ char: '肆', token: 'seg:肆' })
+    expect(grid[1][8]).toMatchObject({ char: '申', token: 'z:申' })
+    expect(grid[2][0]).toMatchObject({ char: '酉', token: 'z:酉' })
+    expect(grid[2][3]).toMatchObject({ char: 'の', token: 'no' })
+    expect(grid[2][4]).toMatchObject({ char: '刻', token: 'koku' })
+    expect(grid[3][0]).toMatchObject({ char: '一', token: 'seg:一' })
+    expect(grid[3][3]).toMatchObject({ char: '四', token: 'seg:四' })
+    expect(grid[3][4]).toMatchObject({ char: 'つ', token: 'tsu' })
   })
 
-  it('数字盤に大字 壱〜拾 と「時」がある（hr: トークン）', () => {
+  it('数字盤は大字 壱〜拾 と「時」（四分割と字が重複しない）', () => {
     const { grid } = buildLayout(SEED)
-    expect(grid[8][0]).toMatchObject({ char: '壱', token: 'hr:壱' })
-    expect(grid[8][4]).toMatchObject({ char: '伍', token: 'hr:伍' })
-    expect(grid[8][6]).toMatchObject({ char: '漆', token: 'hr:漆' })
-    expect(grid[9][0]).toMatchObject({ char: '捌', token: 'hr:捌' })
-    expect(grid[9][2]).toMatchObject({ char: '拾', token: 'hr:拾' })
-    expect(grid[9][3]).toMatchObject({ char: '時', token: 'ji' })
+    expect(grid[6][0]).toMatchObject({ char: '壱', token: 'hr:壱' })
+    expect(grid[6][4]).toMatchObject({ char: '伍', token: 'hr:伍' })
+    expect(grid[6][8]).toMatchObject({ char: '玖', token: 'hr:玖' })
+    expect(grid[7][0]).toMatchObject({ char: '拾', token: 'hr:拾' })
+    expect(grid[7][1]).toMatchObject({ char: '時', token: 'ji' })
   })
 
   it('飾りマスはすべて熟語(word)の entry で埋まり、合計が飾りマス数に一致する', () => {

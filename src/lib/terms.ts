@@ -48,10 +48,10 @@ export const ZODIAC_TERMS: Term[] = [
 // ── 時刻の単位（固定・1文字） ──
 export const UNIT_TERMS: Term[] = [
   { id: 'u-koku', kind: 'unit', word: '刻', reading: 'こく', token: 'koku', meaning: '一日を十二支で十二等分した時間の単位。一刻は約2時間。', en: 'Koku — a traditional "hour", one twelfth of the day (~2 modern hours).' },
-  { id: 'u-ichi', kind: 'unit', word: '壱', reading: 'いち', token: 'seg:壱', meaning: '大字の「一」。刻を四等分した第一（約0〜30分）。', en: 'Formal "1". First quarter of a koku (~0–30 min).' },
-  { id: 'u-ni', kind: 'unit', word: '弐', reading: 'に', token: 'seg:弐', meaning: '大字の「二」。第二（約30〜60分）。', en: 'Formal "2". Second quarter (~30–60 min).' },
-  { id: 'u-san', kind: 'unit', word: '参', reading: 'さん', token: 'seg:参', meaning: '大字の「三」。第三（約60〜90分）。', en: 'Formal "3". Third quarter (~60–90 min).' },
-  { id: 'u-shi', kind: 'unit', word: '肆', reading: 'し', token: 'seg:肆', meaning: '大字の「四」。第四（約90〜120分）。', en: 'Formal "4". Fourth quarter (~90–120 min).' },
+  { id: 'u-ichi', kind: 'unit', word: '一', reading: 'ひとつ', token: 'seg:一', meaning: '刻を四等分した第一（約0〜30分）。「一つ」。', en: 'First quarter of a koku (~0–30 min).' },
+  { id: 'u-ni', kind: 'unit', word: '二', reading: 'ふたつ', token: 'seg:二', meaning: '刻の第二（約30〜60分）。「二つ」。', en: 'Second quarter of a koku (~30–60 min).' },
+  { id: 'u-san', kind: 'unit', word: '三', reading: 'みっつ', token: 'seg:三', meaning: '刻の第三（約60〜90分）。「三つ」。俗にいう丑三つ時の「三つ」。', en: 'Third quarter (~60–90 min); the "mitsu" of the witching hour.' },
+  { id: 'u-shi', kind: 'unit', word: '四', reading: 'よっつ', token: 'seg:四', meaning: '刻の第四（約90〜120分）。「四つ」。', en: 'Fourth quarter of a koku (~90–120 min).' },
   { id: 'u-tsu', kind: 'unit', word: 'つ', reading: 'つ', token: 'tsu', meaning: '刻を「一つ・二つ…」と四つに数えるときの「つ」。', en: 'The counter "tsu" used to count a koku\'s four quarters.' },
   { id: 'u-sei', kind: 'unit', word: '正', reading: 'せい', token: 'sei', meaning: '刻のちょうど中心。正子(0時)・正午(12時)。', en: '"Sei" — the exact midpoint of a koku: midnight (shōshi) & noon (shōgo).' },
   { id: 'u-han', kind: 'unit', word: '半', reading: 'はん', meaning: '一刻の半分。約1時間。', en: '"Han" — half a koku, about one modern hour.' },
