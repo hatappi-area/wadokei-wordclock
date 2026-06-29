@@ -1,0 +1,13 @@
+{
+  "title": "和時計 — Japanese Word Clock",
+  "description": "黒漆の盤面に漢字が灯る、和時計のワードクロック。十二支の刻・不定時法・季節の言葉。A Japanese word clock: kanji glow on a black-lacquer board — zodiac hours, seasonal temporal time, and hidden seasonal phrases.",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "tags": ["Abstract", "Clock", "Minimalist"],
+  "contentrating": "Everyone",
+  "official": false,
+  "general": {
+    "properties": {}
+  }
+}
